@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Saya - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">FP</span>
+                <span>FlipPlay</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Katalog</a>
+                <a href="collection.html" class="nav-link active">Koleksi Saya</a>
+                <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+            </nav>
+
+            <div class="nav-auth">
+                <div id="nav-guest-actions" class="nav-auth hidden">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-sm">Register</a>
+                </div>
+
+                <div id="nav-user-actions" class="nav-auth hidden">
+                    <span id="nav-user-name"></span>
+                    <span id="nav-user-role" class="role-badge"></span>
+                    <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Koleksi Saya</h1>
+                <p class="page-subtitle">
+                    Semua Anime dan Manga favorit yang sudah kamu simpan.
+                </p>
+            </div>
+
+            <a href="index.html" class="btn btn-secondary">Jelajahi Katalog</a>
+        </div>
+
+        <div id="flash-banner" class="alert hidden"></div>
+
+        <div id="loading-state" class="loading-box hidden">
+            <div class="spinner"></div>
+            <span>Memuat koleksi...</span>
+        </div>
+
+        <div id="error-state" class="alert alert-error hidden"></div>
+        <div id="collection-list" class="media-grid"></div>
+    </main>
+
+    <footer>
+        <div class="container">FlipPlay - Anime &amp; Manga Collection Platform</div>
+    </footer>
+
+    <script type="module" src="js/collection.js"></script>
+</body>
+</html>

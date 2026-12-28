@@ -1,0 +1,41 @@
+﻿# Environment dan credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Composer / Laravel dependencies
+/vendor/
+/**/vendor/
+
+# Node dependencies
+/node_modules/
+/**/node_modules/
+
+# Laravel cache, logs, dan runtime files
+Modul5-webdemo-main/storage/framework/*
+Modul5-webdemo-main/storage/logs/*
+Modul5-webdemo-main/bootstrap/cache/*
+
+# File hasil upload lokal
+Modul5-webdemo-main/storage/app/public/thumbnails/*
+
+# Backup lokal
+backup_metadata_20261228_005235/
+backup_tenrai_20261228_005427/
+
+# IDE dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log dan temporary files
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Backup dan versi file lama
+*.backup*
+*.before-redesign.*

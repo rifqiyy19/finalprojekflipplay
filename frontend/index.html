@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
+    <meta name="description" content="FlipPlay - Jelajahi koleksi Anime dan Manga favoritmu.">
+    <title>FlipPlay - Anime & Manga Universe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="catalog-page">
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">FP</span>
+                <span>Flip<span class="brand-highlight">Play</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="#anime-section" class="nav-link">Anime</a>
+                <a href="#manga-section" class="nav-link">Manga</a>
+                <a href="#catalog-section" class="nav-link">Jelajahi</a>
+                <a href="collection.html" id="collection-menu" class="nav-link hidden">Koleksi Saya</a>
+                <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+            </nav>
+
+            <div class="nav-auth">
+                <div id="nav-guest-actions" class="nav-auth">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-sm">Daftar</a>
+                </div>
+
+                <div id="nav-user-actions" class="nav-auth hidden">
+                    <span id="nav-user-name"></span>
+                    <span id="nav-user-role" class="role-badge"></span>
+                    <button type="button" id="check-profile-btn" class="btn btn-secondary btn-sm">Cek Profil</button>
+                    <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+
+            <div class="container hero-content">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow">
+                        <span class="live-dot"></span>
+                        FLIPPLAY ANIME & MANGA LIBRARY
+                    </span>
+
+                    <h1>
+                        Temukan Cerita<br>
+                        <span class="gradient-text">Favoritmu.</span>
+                    </h1>
+
+                    <p>
+                        Jelajahi dunia Anime dan Manga dalam satu platform.
+                        Temukan judul menarik, lihat detail koleksi, dan
+                        simpan media favoritmu.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#anime-section" class="btn hero-button">
+                            Mulai Jelajahi <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="register.html" class="btn btn-secondary hero-secondary">
+                            Gabung FlipPlay
+                        </a>
+                    </div>
+
+                    <div class="hero-caption">
+                        <span class="hero-caption-line"></span>
+                        <span>YOUR STORY STARTS HERE</span>
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-symbol symbol-back">物語</div>
+                    <div class="hero-symbol symbol-front">FLIP</div>
+
+                    <div class="hero-floating-card floating-card-top">
+                        <span class="floating-icon">&#10022;</span>
+                        <span>Discover Stories</span>
+                    </div>
+
+                    <div class="hero-floating-card floating-card-bottom">
+                        <span class="floating-icon">&#9654;</span>
+                        <span>Anime & Manga</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-bottom container">
+                <span>DISCOVER YOUR NEXT FAVORITE</span>
+                <a href="#featured-section" class="hero-scroll">SCROLL TO EXPLORE &darr;</a>
+            </div>
+        </section>
+
+        <section class="container home-sections">
+
+            <div id="flash-banner" class="alert hidden"></div>
+            <div id="profile-banner" class="alert alert-info hidden"></div>
+
+            <!-- FEATURED MEDIA -->
+            <section class="content-section featured-section" id="featured-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">FEATURED COLLECTION</span>
+                        <h2 class="section-title">Pilihan <span class="gradient-text">Unggulan</span></h2>
+                        <p class="section-description">Temukan salah satu cerita dari koleksi FlipPlay.</p>
+                    </div>
+                </div>
+
+                <div id="featured-media" class="featured-media">
+                    <div class="featured-placeholder">
+                        <div class="spinner"></div>
+                        <span>Memuat pilihan unggulan...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANIME -->
+            <section class="content-section" id="anime-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">ANIMATION COLLECTION</span>
+                        <h2 class="section-title">Jelajahi <span class="gradient-text">Anime</span></h2>
+                        <p class="section-description">Berbagai judul Anime yang tersedia di FlipPlay.</p>
+                    </div>
+                    <span class="section-count" id="anime-count">0 Anime</span>
+                </div>
+
+                <div id="anime-list" class="media-grid section-media-grid"></div>
+            </section>
+
+            <!-- MANGA -->
+            <section class="content-section" id="manga-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">MANGA COLLECTION</span>
+                        <h2 class="section-title">Jelajahi <span class="gradient-text">Manga</span></h2>
+                        <p class="section-description">Temukan koleksi Manga yang tersedia untuk dijelajahi.</p>
+                    </div>
+                    <span class="section-count" id="manga-count">0 Manga</span>
+                </div>
+
+                <div id="manga-list" class="media-grid section-media-grid"></div>
+            </section>
+
+            <!-- LATEST -->
+            <section class="content-section" id="latest-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">FRESH ARRIVALS</span>
+                        <h2 class="section-title">Baru <span class="gradient-text">Ditambahkan</span></h2>
+                        <p class="section-description">Media yang baru ditambahkan ke katalog FlipPlay.</p>
+                    </div>
+                </div>
+
+                <div id="latest-list" class="media-grid section-media-grid"></div>
+            </section>
+
+            <!-- FULL CATALOG -->
+            <section class="content-section catalog-section" id="catalog-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">EXPLORE EVERYTHING</span>
+                        <h2 class="section-title">Seluruh <span class="gradient-text">Katalog</span></h2>
+                        <p class="section-description">Cari judul tertentu atau filter berdasarkan jenis media.</p>
+                    </div>
+
+                    <div class="catalog-label">
+                        <span class="catalog-label-dot"></span>
+                        FLIPPLAY LIBRARY
+                    </div>
+                </div>
+
+                <div class="catalog-toolbar">
+                    <form id="search-form" class="toolbar-search">
+                        <span class="search-icon" aria-hidden="true">&#9906;</span>
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Cari judul Anime atau Manga..."
+                            autocomplete="off">
+                        <button type="submit" class="btn search-button">Cari</button>
+                    </form>
+
+                    <select id="type-filter" class="catalog-filter" aria-label="Filter tipe media">
+                        <option value="">Semua Tipe</option>
+                        <option value="Anime">Anime</option>
+                        <option value="Manga">Manga</option>
+                    </select>
+                </div>
+
+                <div class="catalog-subheading">
+                    <h3>Hasil Katalog</h3>
+                    <span id="catalog-result-count">Semua media</span>
+                </div>
+
+                <div id="loading-state" class="loading-box hidden">
+                    <div class="spinner"></div>
+                    <span>Memuat katalog FlipPlay...</span>
+                </div>
+
+                <div id="error-state" class="alert alert-error hidden"></div>
+                <div id="media-list" class="media-grid"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a href="index.html" class="brand footer-brand">
+                <span class="brand-badge">FP</span>
+                <span>Flip<span class="brand-highlight">Play</span></span>
+            </a>
+
+            <p>Discover stories. Build your collection. Enjoy the universe.</p>
+            <span class="footer-copy">&copy; 2026 FlipPlay. Anime & Manga Collection Platform.</span>
+        </div>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .metadata-panel {
+            margin: 18px 0;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-elevated);
+        }
+        .metadata-results {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .metadata-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .metadata-result img {
+            width: 65px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .metadata-result-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .metadata-result-info p {
+            margin-top: 5px;
+            color: var(--text-muted);
+            font-size: .85rem;
+        }
+        .metadata-fields {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .metadata-fields h3 {
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+        .metadata-note {
+            color: var(--text-muted);
+            font-size: .82rem;
+            margin-top: 6px;
+        }
+        .metadata-result button {
+            flex-shrink: 0;
+        }
+        @media (max-width: 600px) {
+            .metadata-result {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">FP</span>
+                <span>FlipPlay</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Katalog</a>
+                <a href="creator-studio.html" id="creator-studio-menu" class="nav-link active hidden">Creator Studio</a>
+            </nav>
+
+            <div class="nav-auth">
+                <div id="nav-guest-actions" class="nav-auth">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                </div>
+                <div id="nav-user-actions" class="nav-auth hidden">
+                    <span id="nav-user-name"></span>
+                    <span id="nav-user-role" class="role-badge"></span>
+                    <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Creator Studio</h1>
+                <p class="page-subtitle">Kelola konten Anime &amp; Manga FlipPlay (Khusus Role Creator).</p>
+            </div>
+        </div>
+
+        <div id="studio-alert" class="alert hidden"></div>
+
+        <div class="studio-grid">
+            <section class="panel">
+                <h2 id="form-heading" style="font-size: 1.2rem; margin-bottom: 14px;">Tambah Media Baru</h2>
+
+                <form id="media-form" novalidate>
+                    <input type="hidden" id="editing-media-id" value="">
+
+                    <div class="form-group">
+                        <label for="title">Judul</label>
+                        <input type="text" id="title" name="title" placeholder="Contoh: Jujutsu Kaisen">
+                        <small id="error-title" class="field-error"></small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Tipe</label>
+                            <select id="type" name="type">
+                                <option value="Anime">Anime</option>
+                                <option value="Manga">Manga</option>
+                            </select>
+                            <small id="error-type" class="field-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <input type="text" id="genre" name="genre" placeholder="Contoh: Action, Fantasy">
+                            <small id="error-genre" class="field-error"></small>
+                        </div>
+                    </div>
+
+                    <div class="metadata-panel">
+                        <h3>Metadata Otomatis</h3>
+                        <p class="metadata-note">
+                            Cari informasi Anime atau Manga dari katalog Tenrai.
+                            Pilih hasil yang sesuai untuk mengisi formulir.
+                        </p>
+
+                        <div class="form-group" style="margin-top: 12px;">
+                            <label for="metadata-search-input">Judul yang dicari</label>
+                            <input type="text" id="metadata-search-input" placeholder="Masukkan judul Anime atau Manga">
+                        </div>
+
+                        <button type="button" id="metadata-search-btn" class="btn btn-secondary">
+                            Cari Metadata
+                        </button>
+
+                        <div id="metadata-search-status" class="metadata-note"></div>
+                        <div id="metadata-results" class="metadata-results"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" id="episodes-group">
+                            <label for="episodes">Jumlah Episode</label>
+                            <input type="number" id="episodes" name="episodes" min="1" placeholder="24">
+                            <small id="error-episodes" class="field-error"></small>
+                        </div>
+
+                        <div class="form-group hidden" id="chapters-group">
+                            <label for="chapters">Jumlah Chapter</label>
+                            <input type="number" id="chapters" name="chapters" min="1" placeholder="271">
+                            <small id="error-chapters" class="field-error"></small>
+                        </div>
+                    </div>
+
+                    <div class="metadata-fields">
+                        <h3>Informasi Tambahan</h3>
+
+                        <div class="form-group">
+                            <label for="synopsis">Sinopsis</label>
+                            <textarea id="synopsis" name="synopsis" rows="5" placeholder="Sinopsis Anime atau Manga"></textarea>
+                            <small id="error-synopsis" class="field-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authors-text">Penulis / Author</label>
+                            <input type="text" id="authors-text" placeholder="Pisahkan beberapa nama dengan koma">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="illustrators-text">Ilustrator</label>
+                            <input type="text" id="illustrators-text" placeholder="Pisahkan beberapa nama dengan koma">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studios-text">Studio Anime</label>
+                            <input type="text" id="studios-text" placeholder="Contoh: Madhouse">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="release-year">Tahun Rilis</label>
+                                <input type="number" id="release-year" name="release_year" min="1900" max="2100">
+                                <small id="error-release_year" class="field-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="release-date">Tanggal Rilis</label>
+                                <input type="date" id="release-date" name="release_date">
+                                <small id="error-release_date" class="field-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <input type="text" id="status" name="status" placeholder="Finished Airing / Publishing">
+                                <small id="error-status" class="field-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="season">Season Anime</label>
+                                <input type="text" id="season" name="season" placeholder="winter / spring / summer / fall">
+                                <small id="error-season" class="field-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cover-url">URL Cover dari Metadata</label>
+                            <input type="url" id="cover-url" name="cover_url" placeholder="https://...">
+                            <small id="error-cover_url" class="field-error"></small>
+                            <p class="metadata-note">Cover URL digunakan sebagai alternatif jika thumbnail lokal belum diunggah.</p>
+                        </div>
+
+                        <input type="hidden" id="external-source" name="external_source">
+                        <input type="hidden" id="external-id" name="external_id">
+                        <input type="hidden" id="external-url" name="external_url">
+                    </div>
+
+                    <div class="form-group" style="margin-top: 18px;">
+                        <label for="thumbnail">Thumbnail Lokal (JPG, PNG, WEBP, maks 2MB)</label>
+                        <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/jpg,image/webp">
+                        <small id="error-thumbnail" class="field-error"></small>
+                        <div id="thumbnail-preview-wrap" class="preview-box hidden">
+                            <img id="thumbnail-preview" src="" alt="Preview Thumbnail">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="submit" id="media-submit-btn" class="btn" style="flex: 1;">Simpan Media</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Batal Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px;">
+                    <h2 style="font-size: 1.2rem;">Daftar Media</h2>
+                    <button type="button" id="refresh-studio-btn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+                </div>
+
+                <div id="studio-loading" class="loading-box hidden">
+                    <div class="spinner"></div>
+                    <span>Memuat data media...</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cover</th>
+                                <th>Judul</th>
+                                <th>Tipe</th>
+                                <th>Genre</th>
+                                <th>Detail</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studio-media-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">FlipPlay &mdash; Modul 6 Pemrograman Web</div>
+    </footer>
+
+    <script type="module" src="js/creator.js"></script>
+</body>
+</html>
